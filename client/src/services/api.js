@@ -38,11 +38,14 @@ export const authApi = {
 export const sessionsApi = {
   list: () => request('/sessions'),
   create: (payload) => request('/sessions', { method: 'POST', body: payload }),
+  update: (id, payload) => request(`/sessions/${id}`, { method: 'PUT', body: payload }),
+  remove: (id) => request(`/sessions/${id}`, { method: 'DELETE' }),
 };
 
 export const checkInsApi = {
   list: () => request('/checkins'),
   save: (payload) => request('/checkins', { method: 'POST', body: payload }),
+  remove: (id) => request(`/checkins/${id}`, { method: 'DELETE' }),
 };
 
 export const loadApi = {

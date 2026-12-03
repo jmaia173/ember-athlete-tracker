@@ -41,3 +41,9 @@ a { color: var(--accent); }
 .badge-high { background: #4cd28a; }
 .badge-moderate { background: #ffc857; }
 .badge-low { background: var(--error); }
+
+/* Inline edit and delete controls */
+.row-actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+.row-actions button { padding: 0.4rem 0.8rem; font-size: 0.9rem; }
+button.danger { background: transparent; border: 1px solid var(--error); color: var(--error); }
+.inline-form { display: flex; flex-direction: column; gap: 0.6rem; }

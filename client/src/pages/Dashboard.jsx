@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { sessionsApi } from '../services/api';
 import CheckInForm from '../components/CheckInForm';
+import CheckInHistory from '../components/CheckInHistory';
 import ReadinessCard from '../components/ReadinessCard';
 import SessionForm from '../components/SessionForm';
 import SessionList from '../components/SessionList';
@@ -11,8 +12,12 @@ export default function Dashboard() {
   const { user, logout } = useAuth();
   const [sessions, setSessions] = useState([]);
   const [loadError, setLoadError] = useState('');
-  // Bumped after each check-in save so the readiness card re-fetches.
+  // Bumped after each session create/edit/delete so the weekly load card re-fetches.
+  const [sessionVersion, setSessionVersion] = useState(0);
+  // Bumped after each check-in save/edit/delete so readiness and history re-fetch.
   const [checkInVersion, setCheckInVersion] = useState(0);
+  // Bumped only when history changes an entry, to remount the form so it prefills correctly.
+  const [formKey, setFormKey] = useState(0);
 
   useEffect(() => {
     if (user.role !== 'athlete') return;
@@ -26,6 +31,26 @@ export default function Dashboard() {
   const handleCreate = async (payload) => {
     const { session } = await sessionsApi.create(payload);
     setSessions((prev) => [session, ...prev]);
+    setSessionVersion((v) => v + 1);
+  };
+
+  const handleUpdate = async (id, payload) => {
+    const { session } = await sessionsApi.update(id, payload);
+    setSessions((prev) => prev.map((s) => (s.id === id ? session : s)));
+    setSessionVersion((v) => v + 1);
+  };
+
+  const handleDelete = async (id) => {
+    await sessionsApi.remove(id);
+    setSessions((prev) => prev.filter((s) => s.id !== id));
+    setSessionVersion((v) => v + 1);
+  };
+
+  const handleCheckInSaved = () => setCheckInVersion((v) => v + 1);
+
+  const handleHistoryChanged = () => {
+    setCheckInVersion((v) => v + 1);
+    setFormKey((k) => k + 1);
   };
 
   return (
@@ -45,11 +70,12 @@ export default function Dashboard() {
       {user.role === 'athlete' && (
         <div className="stack">
           <ReadinessCard refreshKey={checkInVersion} />
-          <WeeklyLoad refreshKey={sessions.length} />
-          <CheckInForm onSaved={() => setCheckInVersion((v) => v + 1)} />
+          <WeeklyLoad refreshKey={sessionVersion} />
+          <CheckInForm key={formKey} onSaved={handleCheckInSaved} />
+          <CheckInHistory refreshKey={checkInVersion} onChanged={handleHistoryChanged} />
           <SessionForm onCreate={handleCreate} />
           {loadError && <p className="error">{loadError}</p>}
-          <SessionList sessions={sessions} />
+          <SessionList sessions={sessions} onUpdate={handleUpdate} onDelete={handleDelete} />
         </div>
       )}
     </main>
