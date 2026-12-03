@@ -51,3 +51,7 @@ export const loadApi = {
     return request(`/load/weekly?${params.toString()}`);
   },
 };
+
+export const readinessApi = {
+  get: () => request('/readiness'),
+};

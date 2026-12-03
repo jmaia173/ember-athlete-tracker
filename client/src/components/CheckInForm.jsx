@@ -11,7 +11,8 @@ const localToday = () => {
 
 const EMPTY = { sleepHours: '', soreness: '', energy: '' };
 
-export default function CheckInForm() {
+// onSaved (optional) is called after a successful save so the dashboard can refresh readiness.
+export default function CheckInForm({ onSaved }) {
   const [form, setForm] = useState(EMPTY);
   const [hasToday, setHasToday] = useState(false);
   const [message, setMessage] = useState('');
@@ -57,6 +58,7 @@ export default function CheckInForm() {
       const { updated } = await checkInsApi.save({ ...form, date: localToday() });
       setHasToday(true);
       setMessage(updated ? 'Today\'s check-in updated.' : 'Check-in saved.');
+      if (onSaved) onSaved();
     } catch (err) {
       setError(err.message);
     } finally {

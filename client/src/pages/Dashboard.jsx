@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { sessionsApi } from '../services/api';
 import CheckInForm from '../components/CheckInForm';
+import ReadinessCard from '../components/ReadinessCard';
 import SessionForm from '../components/SessionForm';
 import SessionList from '../components/SessionList';
 import WeeklyLoad from '../components/WeeklyLoad';
@@ -10,6 +11,8 @@ export default function Dashboard() {
   const { user, logout } = useAuth();
   const [sessions, setSessions] = useState([]);
   const [loadError, setLoadError] = useState('');
+  // Bumped after each check-in save so the readiness card re-fetches.
+  const [checkInVersion, setCheckInVersion] = useState(0);
 
   useEffect(() => {
     if (user.role !== 'athlete') return;
@@ -41,8 +44,9 @@ export default function Dashboard() {
 
       {user.role === 'athlete' && (
         <div className="stack">
+          <ReadinessCard refreshKey={checkInVersion} />
           <WeeklyLoad refreshKey={sessions.length} />
-          <CheckInForm />
+          <CheckInForm onSaved={() => setCheckInVersion((v) => v + 1)} />
           <SessionForm onCreate={handleCreate} />
           {loadError && <p className="error">{loadError}</p>}
           <SessionList sessions={sessions} />

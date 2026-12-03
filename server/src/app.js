@@ -6,6 +6,7 @@ const authRoutes = require('./routes/auth');
 const sessionRoutes = require('./routes/sessions');
 const checkInRoutes = require('./routes/checkins');
 const loadRoutes = require('./routes/load');
+const readinessRoutes = require('./routes/readiness');
 
 const app = express();
 
@@ -26,5 +27,6 @@ app.use('/api/auth', authRoutes);
 app.use('/api/sessions', sessionRoutes);
 app.use('/api/checkins', checkInRoutes);
 app.use('/api/load', loadRoutes);
+app.use('/api/readiness', readinessRoutes);
 
 module.exports = app;
