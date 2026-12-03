@@ -7,8 +7,14 @@ const sessionRoutes = require('./routes/sessions');
 const checkInRoutes = require('./routes/checkins');
 const loadRoutes = require('./routes/load');
 const readinessRoutes = require('./routes/readiness');
+const alertRoutes = require('./routes/alerts');
+const { bus } = require('./events/eventBus');
+const { registerAlertListeners } = require('./events/alertListeners');
 
 const app = express();
+
+// Observer pattern: the alert service subscribes to session and check-in events.
+registerAlertListeners(bus);
 
 // Allow the configured client URL plus any localhost port (Vite may pick 5174, etc.).
 const allowedOrigin = (origin, callback) => {
@@ -28,5 +34,6 @@ app.use('/api/sessions', sessionRoutes);
 app.use('/api/checkins', checkInRoutes);
 app.use('/api/load', loadRoutes);
 app.use('/api/readiness', readinessRoutes);
+app.use('/api/alerts', alertRoutes);
 
 module.exports = app;
