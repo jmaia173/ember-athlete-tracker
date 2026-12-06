@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { sessionsApi } from '../services/api';
+import AlertsBanner from '../components/AlertsBanner';
 import CheckInForm from '../components/CheckInForm';
 import CheckInHistory from '../components/CheckInHistory';
 import ReadinessCard from '../components/ReadinessCard';
@@ -69,6 +70,7 @@ export default function Dashboard() {
 
       {user.role === 'athlete' && (
         <div className="stack">
+          <AlertsBanner refreshKey={sessionVersion + checkInVersion} />
           <ReadinessCard refreshKey={checkInVersion} />
           <WeeklyLoad refreshKey={sessionVersion} />
           <CheckInForm key={formKey} onSaved={handleCheckInSaved} />
