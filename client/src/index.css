@@ -54,3 +54,8 @@ button.danger { background: transparent; border: 1px solid var(--error); color: 
 .alert-critical { border-left-color: var(--error); }
 .alert-critical strong { color: var(--error); }
 .alert-warning strong { color: #ffc857; }
+
+/* Coach access */
+.card h3 { margin: 0; font-size: 1rem; color: var(--muted); }
+.session-list .stat-row { margin-top: 0.6rem; }
+.session-list .alert { margin-top: 0.6rem; }

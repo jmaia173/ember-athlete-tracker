@@ -62,3 +62,18 @@ export const readinessApi = {
 export const alertsApi = {
   list: () => request('/alerts'),
 };
+
+// Athlete side: approve, deny, or revoke coach access.
+export const accessApi = {
+  list: () => request('/access'),
+  approve: (id) => request(`/access/${id}/approve`, { method: 'POST' }),
+  remove: (id) => request(`/access/${id}`, { method: 'DELETE' }),
+};
+
+// Coach side: request access and read approved athletes (read-only).
+export const coachApi = {
+  requestAccess: (email) => request('/coach/requests', { method: 'POST', body: { email } }),
+  requests: () => request('/coach/requests'),
+  cancel: (id) => request(`/coach/requests/${id}`, { method: 'DELETE' }),
+  athletes: () => request('/coach/athletes'),
+};

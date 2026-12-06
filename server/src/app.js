@@ -8,6 +8,8 @@ const checkInRoutes = require('./routes/checkins');
 const loadRoutes = require('./routes/load');
 const readinessRoutes = require('./routes/readiness');
 const alertRoutes = require('./routes/alerts');
+const accessRoutes = require('./routes/access');
+const coachRoutes = require('./routes/coach');
 const { bus } = require('./events/eventBus');
 const { registerAlertListeners } = require('./events/alertListeners');
 
@@ -35,5 +37,7 @@ app.use('/api/checkins', checkInRoutes);
 app.use('/api/load', loadRoutes);
 app.use('/api/readiness', readinessRoutes);
 app.use('/api/alerts', alertRoutes);
+app.use('/api/access', accessRoutes);
+app.use('/api/coach', coachRoutes);
 
 module.exports = app;

@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { sessionsApi } from '../services/api';
+import AccessPanel from '../components/AccessPanel';
 import AlertsBanner from '../components/AlertsBanner';
 import CheckInForm from '../components/CheckInForm';
 import CheckInHistory from '../components/CheckInHistory';
+import CoachDashboard from '../components/CoachDashboard';
 import ReadinessCard from '../components/ReadinessCard';
 import SessionForm from '../components/SessionForm';
 import SessionList from '../components/SessionList';
@@ -63,10 +65,12 @@ export default function Dashboard() {
 
       <section className="card">
         <h2>Welcome, {user.name}</h2>
-        {user.role !== 'athlete' && (
-          <p className="muted">The coach dashboard is coming in a later sprint.</p>
+        {user.role === 'coach' && (
+          <p className="muted">Coach view: read-only access to athletes who approve you.</p>
         )}
       </section>
+
+      {user.role === 'coach' && <CoachDashboard />}
 
       {user.role === 'athlete' && (
         <div className="stack">
@@ -78,6 +82,7 @@ export default function Dashboard() {
           <SessionForm onCreate={handleCreate} />
           {loadError && <p className="error">{loadError}</p>}
           <SessionList sessions={sessions} onUpdate={handleUpdate} onDelete={handleDelete} />
+          <AccessPanel />
         </div>
       )}
     </main>
