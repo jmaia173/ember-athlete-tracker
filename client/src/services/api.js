@@ -53,6 +53,10 @@ export const loadApi = {
     const params = new URLSearchParams({ today, tzOffset });
     return request(`/load/weekly?${params.toString()}`);
   },
+  history: ({ today, tzOffset, weeks = 4 }) => {
+    const params = new URLSearchParams({ today, tzOffset, weeks });
+    return request(`/load/history?${params.toString()}`);
+  },
 };
 
 export const readinessApi = {
