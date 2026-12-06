@@ -9,6 +9,7 @@ import CoachDashboard from '../components/CoachDashboard';
 import ReadinessCard from '../components/ReadinessCard';
 import SessionForm from '../components/SessionForm';
 import SessionList from '../components/SessionList';
+import TrainingCharts from '../components/TrainingCharts';
 import WeeklyLoad from '../components/WeeklyLoad';
 
 export default function Dashboard() {
@@ -77,6 +78,7 @@ export default function Dashboard() {
           <AlertsBanner refreshKey={sessionVersion + checkInVersion} />
           <ReadinessCard refreshKey={checkInVersion} />
           <WeeklyLoad refreshKey={sessionVersion} />
+          <TrainingCharts refreshKey={sessionVersion + checkInVersion} />
           <CheckInForm key={formKey} onSaved={handleCheckInSaved} />
           <CheckInHistory refreshKey={checkInVersion} onChanged={handleHistoryChanged} />
           <SessionForm onCreate={handleCreate} />

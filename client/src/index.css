@@ -59,3 +59,13 @@ button.danger { background: transparent; border: 1px solid var(--error); color: 
 .card h3 { margin: 0; font-size: 1rem; color: var(--muted); }
 .session-list .stat-row { margin-top: 0.6rem; }
 .session-list .alert { margin-top: 0.6rem; }
+
+/* Trend charts (SVG) */
+.chart { width: 100%; height: auto; display: block; }
+.chart-axis { stroke: #3a322d; stroke-width: 1; }
+.chart-ref { stroke: #3a322d; stroke-width: 1; stroke-dasharray: 3 3; }
+.chart-bar { fill: var(--accent); }
+.chart-line { fill: none; stroke: var(--accent); stroke-width: 2; }
+.chart-dot { fill: var(--accent); }
+.chart-label { fill: var(--muted); font-size: 10px; }
+.chart-value { fill: var(--text); font-size: 11px; font-weight: 600; }

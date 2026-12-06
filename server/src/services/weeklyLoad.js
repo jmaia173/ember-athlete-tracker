@@ -47,4 +47,30 @@ function calculateWeeklyLoad(
   return { thisWeek, lastWeek, thisWeekStart, lastWeekStart };
 }
 
-module.exports = { calculateWeeklyLoad, startOfWeek, addDays, toDateString };
+// Weekly totals for the last `weeks` weeks, oldest first, ending with the current week.
+// Weeks without sessions are included with a load of 0 so charts have no gaps.
+function calculateLoadHistory(
+  sessions,
+  { today, tzOffsetMinutes = 0, weeks = 4, strategy = new DurationEffortStrategy() } = {}
+) {
+  const todayStr = today || toDateString(new Date(), tzOffsetMinutes);
+  const thisWeekStart = startOfWeek(todayStr);
+
+  const history = [];
+  for (let i = weeks - 1; i >= 0; i -= 1) {
+    history.push({ weekStart: addDays(thisWeekStart, -7 * i), load: 0 });
+  }
+  const buckets = new Map(history.map((week) => [week.weekStart, week]));
+
+  for (const session of sessions) {
+    const day = toDateString(session.performedAt, tzOffsetMinutes);
+    const bucket = buckets.get(startOfWeek(day));
+    if (bucket) {
+      bucket.load += strategy.calculate(session);
+    }
+  }
+
+  return history;
+}
+
+module.exports = { calculateWeeklyLoad, calculateLoadHistory, startOfWeek, addDays, toDateString };
