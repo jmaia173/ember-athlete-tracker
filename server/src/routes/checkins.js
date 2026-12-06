@@ -3,6 +3,7 @@ const { CheckIn } = require('../models');
 const { requireAuth, requireRole } = require('../middleware/auth');
 const { validateCheckIn } = require('../services/checkinValidation');
 const { parseId } = require('../services/parseId');
+const { bus, EVENTS } = require('../events/eventBus');
 
 const router = express.Router();
 
@@ -27,10 +28,12 @@ router.post('/', async (req, res) => {
     const existing = await CheckIn.findOne({ where: { userId: req.user.id, date } });
     if (existing) {
       await existing.update(values);
+      await bus.publish(EVENTS.CHECKIN_SAVED, { userId: req.user.id });
       return res.json({ checkIn: existing, updated: true });
     }
 
     const checkIn = await CheckIn.create({ userId: req.user.id, date, ...values });
+    await bus.publish(EVENTS.CHECKIN_SAVED, { userId: req.user.id });
     return res.status(201).json({ checkIn, updated: false });
   } catch (err) {
     console.error('Check-in error:', err);
@@ -68,6 +71,7 @@ router.delete('/:id', async (req, res) => {
     }
 
     await checkIn.destroy();
+    await bus.publish(EVENTS.CHECKIN_DELETED, { userId: req.user.id });
     return res.json({ deleted: true, id });
   } catch (err) {
     console.error('Delete check-in error:', err);

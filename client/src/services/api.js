@@ -58,3 +58,7 @@ export const loadApi = {
 export const readinessApi = {
   get: () => request('/readiness'),
 };
+
+export const alertsApi = {
+  list: () => request('/alerts'),
+};

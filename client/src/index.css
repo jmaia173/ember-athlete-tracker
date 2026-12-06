@@ -47,3 +47,10 @@ a { color: var(--accent); }
 .row-actions button { padding: 0.4rem 0.8rem; font-size: 0.9rem; }
 button.danger { background: transparent; border: 1px solid var(--error); color: var(--error); }
 .inline-form { display: flex; flex-direction: column; gap: 0.6rem; }
+
+/* Alerts banner */
+.alerts { border: 1px solid #3a322d; }
+.alert { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.7rem 0.9rem; border-radius: 8px; background: var(--bg); border-left: 4px solid #ffc857; }
+.alert-critical { border-left-color: var(--error); }
+.alert-critical strong { color: var(--error); }
+.alert-warning strong { color: #ffc857; }

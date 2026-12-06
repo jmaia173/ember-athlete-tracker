@@ -3,6 +3,7 @@ const { Session } = require('../models');
 const { requireAuth, requireRole } = require('../middleware/auth');
 const { validateSession } = require('../services/sessionValidation');
 const { parseId } = require('../services/parseId');
+const { bus, EVENTS } = require('../events/eventBus');
 
 const router = express.Router();
 
@@ -23,6 +24,7 @@ router.post('/', async (req, res) => {
       durationMinutes: Number(req.body.durationMinutes),
       effort: Number(req.body.effort),
     });
+    await bus.publish(EVENTS.SESSION_SAVED, { userId: req.user.id });
     return res.status(201).json({ session });
   } catch (err) {
     console.error('Create session error:', err);
@@ -68,6 +70,7 @@ router.put('/:id', async (req, res) => {
       durationMinutes: Number(req.body.durationMinutes),
       effort: Number(req.body.effort),
     });
+    await bus.publish(EVENTS.SESSION_SAVED, { userId: req.user.id });
     return res.json({ session });
   } catch (err) {
     console.error('Update session error:', err);
@@ -89,6 +92,7 @@ router.delete('/:id', async (req, res) => {
     }
 
     await session.destroy();
+    await bus.publish(EVENTS.SESSION_DELETED, { userId: req.user.id });
     return res.json({ deleted: true, id });
   } catch (err) {
     console.error('Delete session error:', err);
